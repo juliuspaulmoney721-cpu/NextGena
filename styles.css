@@ -1,0 +1,63 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@400;500;600&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+
+  --color-paper: #f3eee6;
+  --color-ink: #1c1915;
+  --color-stone: #6b635a;
+  --color-line: #e4dcd0;
+  --color-card: #fffbf6;
+  --color-clay: #c2511a;
+  --color-clay-ink: #fff7f2;
+  --color-moss: #215e52;
+
+  --radius-card: 1.25rem;
+  --shadow-border:
+    0px 0px 0px 1px rgba(28, 25, 21, 0.06), 0px 1px 2px -1px rgba(28, 25, 21, 0.06),
+    0px 10px 24px -16px rgba(28, 25, 21, 0.28);
+  --shadow-border-hover:
+    0px 0px 0px 1px rgba(28, 25, 21, 0.1), 0px 1px 2px -1px rgba(28, 25, 21, 0.08),
+    0px 14px 28px -16px rgba(28, 25, 21, 0.32);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    text-wrap: pretty;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: #f0d2c2;
+    color: var(--color-ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
